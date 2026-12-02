@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Resourcing Ledger &middot; what community living does to your material life</title>
+<meta name="description" content="A three-column reckoning of what moves out of money, what stays yours to pay for, and what gets harder. It makes no claims about any community. It organises your own answers into something you can take into the conversation.">
+<link rel="canonical" href="https://regencommunity.tools/ledger/">
+<meta property="og:title" content="The Resourcing Ledger">
+<meta property="og:description" content="What community living does to your material life. Three columns: what gets absorbed, what stays yours, and what gets harder. Nothing you enter leaves your machine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://regencommunity.tools/ledger/">
+<link rel="icon" type="image/png" href="../assets/mark.png">
+
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:400 900;font-stretch:100%;font-display:swap;src:url(../assets/fonts/archivo-normal-400-900-latin.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:500 700;font-stretch:100%;font-display:swap;src:url(../assets/fonts/archivo-narrow-normal-500-700-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/ibm-plex-mono-normal-400-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/ibm-plex-mono-normal-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Literata';font-style:normal;font-weight:400 700;font-display:swap;src:url(../assets/fonts/literata-normal-400-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Literata';font-style:italic;font-weight:400 700;font-display:swap;src:url(../assets/fonts/literata-italic-400-700-latin.woff2) format('woff2')}
+
+:root{
+  --paper:#FFFFFF; --ink:#111111; --ink-soft:#555555; --ink-faint:#888888;
+  --rule:#111111; --rule-soft:#DDDDDD; --accent:#0E5F5F;
+  --redink:#9C2A1E; --wash:#FAF8F4;
+  --serif:"Literata",Georgia,serif;
+  --sans:"Archivo",system-ui,sans-serif;
+  --narrow:"Archivo Narrow","Archivo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+html.night{
+  --paper:#111111; --ink:#FFFFFF; --ink-soft:#BBBBBB; --ink-faint:#888888;
+  --rule:#FFFFFF; --rule-soft:#333333; --accent:#3FA9A0;
+  --redink:#E8705F; --wash:#191919;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);overflow-x:clip}
+body{font-family:var(--serif);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--ink);color:var(--paper)}
+
+/* ── ruled-paper ground, the ledger book ─────────────────── */
+#ground{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,var(--rule-soft) 33px,var(--rule-soft) 34px)}
+html.night #ground{opacity:.35}
+
+#page{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 90px}
+
+/* ── masthead ────────────────────────────────────────────── */
+#masthead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:18px 0 14px;border-bottom:3px double var(--rule)}
+#masthead .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+#masthead .brand img{width:26px;height:26px}
+#masthead .brand b{font-family:var(--narrow);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+#masthead .sp{flex:1}
+.ghost{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule-soft);color:var(--ink-soft);
+  padding:6px 11px;cursor:pointer;border-radius:2px}
+.ghost:hover{border-color:var(--rule);color:var(--ink)}
+
+/* ── title block ─────────────────────────────────────────── */
+header.title{padding:clamp(38px,7vw,74px) 0 30px;border-bottom:1px solid var(--rule-soft)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.02;
+  font-size:clamp(40px,8.5vw,84px);max-width:14ch}
+h1 em{font-style:italic;font-weight:400}
+.standfirst{font-size:clamp(17px,2.1vw,21px);line-height:1.5;color:var(--ink-soft);max-width:56ch;margin-top:24px}
+.promise{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-top:22px;line-height:1.8}
+.promise b{color:var(--ink-soft);font-weight:500}
+
+/* ── progress rail ───────────────────────────────────────── */
+#rail{position:sticky;top:0;z-index:5;background:var(--paper);
+  border-bottom:1px solid var(--rule-soft);padding:11px 0;margin-bottom:6px;
+  display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#rail .step{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-faint);padding:4px 9px;border:1px solid transparent;white-space:nowrap}
+#rail .step.on{color:var(--ink);border-color:var(--rule);background:var(--wash)}
+#rail .step.done{color:var(--accent)}
+#rail .bar{flex:1;min-width:40px;height:1px;background:var(--rule-soft)}
+
+/* ── panels ──────────────────────────────────────────────── */
+.panel{display:none;padding:38px 0 0;animation:rise .45s cubic-bezier(.2,.7,.3,1) both}
+.panel.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel h2{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4vw,38px);letter-spacing:-.015em;line-height:1.12;max-width:22ch}
+.panel .lede{color:var(--ink-soft);margin-top:13px;max-width:60ch;font-size:16.5px}
+.panel .lede em{font-style:italic}
+
+/* ── question rows, the ledger lines ─────────────────────── */
+.rows{margin-top:34px;border-top:1px solid var(--rule)}
+.row{border-bottom:1px solid var(--rule-soft);padding:15px 0;
+  display:grid;grid-template-columns:1fr auto;gap:14px 22px;align-items:center}
+.row .q{font-size:16.5px;line-height:1.45}
+.row .q small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--ink-faint);margin-top:4px;line-height:1.45;letter-spacing:.01em}
+.opts{display:flex;gap:0;border:1px solid var(--rule-soft);border-radius:2px;overflow:hidden;flex-shrink:0}
+.opts button{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--paper);color:var(--ink-faint);border:0;border-right:1px solid var(--rule-soft);
+  padding:9px 13px;cursor:pointer;transition:background .14s,color .14s;white-space:nowrap}
+.opts button:last-child{border-right:0}
+.opts button:hover{background:var(--wash);color:var(--ink)}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.opts button[aria-pressed="true"][data-v="hard"]{background:var(--redink);color:#fff}
+.opts button[aria-pressed="true"][data-v="unknown"]{background:var(--accent);color:#fff}
+
+/* ── nav ─────────────────────────────────────────────────── */
+.nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:3px double var(--rule)}
+.btn{font-family:var(--narrow);font-weight:700;font-size:14px;letter-spacing:.09em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);border:1px solid var(--ink);
+  padding:13px 24px;cursor:pointer;border-radius:2px;transition:transform .12s,opacity .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.32;cursor:not-allowed;transform:none}
+.btn.alt{background:none;color:var(--ink)}
+.nav .count{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-left:auto}
+
+/* ── the ledger output ───────────────────────────────────── */
+.ledger{margin-top:34px;border-top:3px double var(--rule);border-bottom:3px double var(--rule)}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr}
+.col{border-right:1px solid var(--rule-soft);padding:22px 20px 26px;min-height:230px}
+.col:last-child{border-right:0}
+.col.hard{background:var(--wash)}
+.col h3{font-family:var(--narrow);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  padding-bottom:9px;border-bottom:1px solid var(--rule);margin-bottom:15px}
+.col.hard h3{color:var(--redink);border-color:var(--redink)}
+.col ul{list-style:none}
+.col li{font-size:15px;line-height:1.42;padding:7px 0 7px 15px;position:relative;color:var(--ink)}
+.col li::before{content:"";position:absolute;left:0;top:15px;width:6px;height:1px;background:var(--ink-faint)}
+.col.hard li{color:var(--redink)}
+.col.hard li::before{background:var(--redink)}
+.col .none{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding-top:6px;line-height:1.6}
+.tally{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);
+  border-top:1px solid var(--rule-soft);margin-top:16px;padding-top:11px}
+.col.hard .tally{color:var(--redink);border-color:var(--redink)}
+
+/* ── the agenda ──────────────────────────────────────────── */
+.agenda{margin-top:44px;border:1px solid var(--rule);padding:clamp(22px,3.4vw,34px);background:var(--wash)}
+.agenda h3{font-family:var(--narrow);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.agenda p.sub{font-size:15.5px;color:var(--ink-soft);max-width:58ch;margin-bottom:19px}
+.agenda ol{list-style:none;counter-reset:a}
+.agenda li{counter-increment:a;font-size:16.5px;line-height:1.45;padding:11px 0 11px 40px;position:relative;border-top:1px solid var(--rule-soft)}
+.agenda li:first-child{border-top:0}
+.agenda li::before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:13px;
+  font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.agenda .clear{font-size:16px;line-height:1.5;color:var(--ink-soft)}
+
+.readout{margin-top:40px;font-size:17px;line-height:1.6;max-width:62ch}
+.readout strong{font-weight:700}
+.note{font-family:var(--mono);font-size:12px;line-height:1.85;color:var(--ink-faint);
+  margin-top:34px;padding-top:18px;border-top:1px solid var(--rule-soft);max-width:70ch}
+
+footer{margin-top:74px;padding-top:20px;border-top:3px double var(--rule);
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);line-height:1.9;
+  display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+footer .sp{flex:1}
+
+@media(max-width:880px){
+  .cols{grid-template-columns:1fr}
+  .col{border-right:0;border-bottom:1px solid var(--rule-soft);min-height:0}
+  .col:last-child{border-bottom:0}
+}
+@media(max-width:620px){
+  .row{grid-template-columns:1fr}
+  .opts{width:100%}
+  .opts button{flex:1;padding:11px 6px}
+  #rail .step{font-size:9.5px;padding:3px 6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  #ground,#rail,#masthead,.nav,.ghost,footer .sp{display:none!important}
+  .panel{display:none!important}.panel.on{display:block!important}
+  body{background:#fff;color:#000}
+  .col.hard{background:none}
+  .agenda{background:none}
+  @page{margin:16mm}
+}
+</style>
+</head>
+<body>
+<div id="ground" aria-hidden="true"></div>
+
+<div id="page">
+
+  <div id="masthead">
+    <a class="brand" href="../"><img src="../assets/mark.png" alt=""><b>Regen Community Tools</b></a>
+    <span class="sp"></span>
+    <button class="ghost" id="nightBtn" type="button">Night</button>
+    <button class="ghost" id="resetBtn" type="button">Start over</button>
+  </div>
+
+  <header class="title">
+    <div class="eyebrow">Tool seven &middot; free &middot; nothing leaves your machine</div>
+    <h1>The Resourcing <em>Ledger</em></h1>
+    <p class="standfirst">People will tell you community living is cheap and abundant, or that it is a rich person's hobby. Both are half true, and neither helps you decide. This is a reckoning in three columns: what moves out of money, what stays yours to pay for, and the column nobody writes down, what gets harder.</p>
+    <p class="promise">
+      <b>This tool makes no claims about any community.</b> It does not know what yours absorbs, and it will not guess.<br>
+      <b>It asks you.</b> Then it organises your answers into something you can print and take into the conversation.<br>
+      <b>Nothing is sent anywhere.</b> No accounts, no analytics, no network requests. Your answers stay in this browser.
+    </p>
+  </header>
+
+  <nav id="rail" aria-label="Progress"></nav>
+
+  <!-- STEP 1 -->
+  <section class="panel" data-panel="0" aria-labelledby="h-0">
+    <h2 id="h-0">What does your life cost right now?</h2>
+    <p class="lede">Not amounts. Just whether it is a real line in your life. Skip anything that does not apply to you.</p>
+    <div class="rows" data-rows="now"></div>
+    <div class="nav">
+      <button class="btn" data-go="1" type="button">Next</button>
+      <span class="count" data-count="now"></span>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel" data-panel="1" aria-labelledby="h-1">
+    <h2 id="h-1">In the arrangement you are considering, what happens to each one?</h2>
+    <p class="lede">Answer from what you actually know, not what you hope. <em>Do not know yet</em> is the most useful answer here, and it is not a failure. Every one of those becomes a question worth asking out loud before you commit.</p>
+    <div class="rows" data-rows="fate"></div>
+    <div class="nav">
+      <button class="btn alt" data-go="0" type="button">Back</button>
+      <button class="btn" data-go="2" type="button">Next</button>
+      <span class="count" data-count="fate"></span>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel" data-panel="2" aria-labelledby="h-2">
+    <h2 id="h-2">Now the column nobody writes down.</h2>
+    <p class="lede">Abundance and constraint arrive together. A person can be genuinely better resourced than they have ever been and still unable to fly home when a parent is dying. These are the questions the brochures skip.</p>
+    <div class="rows" data-rows="hard"></div>
+    <div class="nav">
+      <button class="btn alt" data-go="1" type="button">Back</button>
+      <button class="btn" data-go="3" type="button">Draw up the ledger</button>
+      <span class="count" data-count="hard"></span>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="panel" data-panel="3" aria-labelledby="h-3">
+    <h2 id="h-3">Your ledger</h2>
+    <p class="lede">This is your own reckoning, reorganised. Nothing here is our opinion of your community.</p>
+
+    <div class="ledger">
+      <div class="cols">
+        <div class="col">
+          <h3>Moves out of money</h3>
+          <ul id="c-absorb"></ul>
+          <div class="none" id="n-absorb"></div>
+          <div class="tally" id="t-absorb"></div>
+        </div>
+        <div class="col">
+          <h3>Stays yours to pay</h3>
+          <ul id="c-keep"></ul>
+          <div class="none" id="n-keep"></div>
+          <div class="tally" id="t-keep"></div>
+        </div>
+        <div class="col hard">
+          <h3>Gets harder</h3>
+          <ul id="c-hard"></ul>
+          <div class="none" id="n-hard"></div>
+          <div class="tally" id="t-hard"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="readout" id="readout"></p>
+
+    <div class="agenda">
+      <h3>Questions you cannot answer yet</h3>
+      <p class="sub">This is the useful part. Take it into the room. A group that can answer these has been tested; a group that has never discussed them has not.</p>
+      <ol id="agenda-list"></ol>
+      <p class="clear" id="agenda-clear" hidden>You answered everything, which means either you know this arrangement unusually well or you are answering from hope. Worth checking which. The three or four you were least certain about are the ones to raise anyway.</p>
+    </div>
+
+    <p class="note">
+      A note on what this is not. There is no reliable dataset on the cost of living inside any particular
+      intentional community, so this tool refuses to estimate one. It asserts nothing about any place. Every
+      line above is yours. If a tool ever tells you what a community will cost you without asking the
+      community, distrust it.<br><br>
+      That refusal is about places, not about knowledge. Structures can be costed where communities cannot.
+      A sibling tool, The Commons Ledger, not yet published, carries
+      what is actually known about meeting a household need communally rather than through the market, and
+      every figure in it carries its source, its date, and a grade saying how well it is evidenced. Zurich's
+      own rent statistics put gemeinn&uuml;tzig housing roughly CHF 10,255 to 11,080 a year below the
+      private market, and the register's own notes record that the gap runs from about 5,200 a year for
+      tenancies over twenty years to 15,800 for new build, so a long-standing tenant gains roughly a third
+      of what someone entering the market now does. One food cooperative's audited accounts return USD 5.92 per member in spendable store credit, the
+      rest of its patronage dividend being retained as equity rather than money a member can spend. The movement's own claim
+      that food cooperatives are 20 to 40 percent cheaper than supermarkets has no audited basket comparison
+      behind it anywhere we could find, and that absence is printed as plainly as the figures. None of it
+      tells you what your community will cost you. It tells you what the shape you are considering has been
+      shown to do elsewhere, and where nobody has ever checked.<br><br>
+      The third column exists because it is the one that gets quietly softened. Mobility, liquidity, the price of
+      leaving, and the cost of explaining yourself at every family dinner are real, and naming them is the
+      difference between a reckoning and a brochure.
+    </p>
+
+    <div class="nav">
+      <button class="btn alt" data-go="2" type="button">Back</button>
+      <button class="btn" id="printBtn" type="button">Print this ledger</button>
+      <button class="btn alt" id="againBtn" type="button">Run it again</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>The Resourcing Ledger &middot; a free tool by Gustaf Palm</span>
+    <span class="sp"></span>
+    <span><a href="../">All tools</a></span>
+    <span>No trackers. No network requests. No accounts.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STEPS = ["Your life now","What happens to it","What gets harder","The ledger"];
+
+  // Line items. `n` = the plain noun used in the ledger columns.
+  var ITEMS = [
+    {id:"housing",  q:"Rent or a mortgage",              hint:"Somewhere to sleep that you pay for",            n:"Housing"},
+    {id:"food",     q:"Food",                            hint:"Groceries, eating out, the whole food bill",     n:"Food"},
+    {id:"utilities",q:"Heat, power, water",              hint:"The bills that arrive whether you think about them or not", n:"Utilities"},
+    {id:"transport",q:"Getting around",                  hint:"A car, fuel, a transit pass, a bike you maintain",n:"Transport"},
+    {id:"childcare",q:"Childcare or schooling",          hint:"Only if this is a line in your life",            n:"Childcare"},
+    {id:"health",   q:"Health cover and medical costs",  hint:"Insurance, dentist, therapy, medication",        n:"Health cover"},
+    {id:"tools",    q:"Tools, equipment, machines",      hint:"Things you buy alone that could be shared",      n:"Tools and equipment"},
+    {id:"conn",     q:"Phone and internet",              hint:"Connectivity you would keep anywhere",           n:"Phone and internet"},
+    {id:"debt",     q:"Debt you already carry",          hint:"Loans, student debt, anything with a schedule",  n:"Existing debt"},
+    {id:"care",     q:"Care when you are ill or stuck",  hint:"Who shows up. Paid or unpaid",                   n:"Care when ill"},
+    {id:"learning", q:"Learning new skills",             hint:"Courses, training, apprenticeships",             n:"Learning"},
+    {id:"social",   q:"Company and social life",         hint:"What it costs you to not be alone",              n:"Company"},
+    {id:"pension",  q:"A pension or long-term savings",  hint:"Money set aside for a self thirty years out",    n:"Pension and savings"},
+    {id:"tax",      q:"Tax and civic obligations",       hint:"What the state asks of you either way",          n:"Tax"}
+  ];
+
+  var HARD = [
+    {id:"buyin",  q:"Is there a buy-in, share purchase, or deposit to join?",
+     hint:"A one-off cost of entry, however it is described",
+     yes:"An entry cost you must find up front", no:null},
+    {id:"move",   q:"Could you leave the country at two days' notice if someone you love was dying?",
+     hint:"Money in hand, not money in principle", invert:true,
+     yes:null, no:"Mobility: you could not travel at short notice"},
+    {id:"liquid", q:"Could you cover a sudden two thousand euro emergency within a week?",
+     hint:"Not wealth. Speed", invert:true,
+     yes:null, no:"Liquidity: wealth you cannot convert quickly"},
+    {id:"exit",   q:"If you left in three years, would you get your money back within a month?",
+     hint:"Equity that cannot be sold quickly is a lock as well as a stake", invert:true,
+     yes:null, no:"Exit: leaving is slow or expensive"},
+    {id:"career", q:"Would two years here read badly to someone hiring you afterwards?",
+     hint:"Answer as the person hiring, not as yourself",
+     yes:"Career optionality narrows", no:null},
+    {id:"explain",q:"Do the people closest to you understand this choice?",
+     hint:"The cost of being asked to justify yourself, over and over", invert:true,
+     yes:null, no:"Explaining yourself to the people who love you"},
+    {id:"income", q:"Will you earn less doing this than you do now?",
+     hint:"Most people do. It is not a reason not to",
+     yes:"Lower income while you are here", no:null},
+    {id:"land",   q:"Do you get a say in decisions about the land and the money?",
+     hint:"Living somewhere is not the same as holding it", invert:true,
+     yes:null, no:"No standing in decisions about land or money"}
+  ];
+
+  var KEY = "rct.ledger.v1";
+  var state = {now:{}, fate:{}, hard:{}, step:0};
+
+  try{ var raw = localStorage.getItem(KEY); if(raw){ var p = JSON.parse(raw);
+    if(p && p.now){ state.now=p.now||{}; state.fate=p.fate||{}; state.hard=p.hard||{}; } } }catch(e){}
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function el(t,c,h){ var n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n; }
+
+  function optGroup(opts, current, onPick){
+    var g = el("div","opts");
+    opts.forEach(function(o){
+      var b = el("button",null,o.label);
+      b.type="button"; b.dataset.v=o.v;
+      b.setAttribute("aria-pressed", String(current===o.v));
+      b.addEventListener("click", function(){ onPick(current===o.v ? null : o.v); });
+      g.appendChild(b);
+    });
+    return g;
+  }
+
+  function makeRow(qText, hint, group){
+    var r = el("div","row");
+    var q = el("div","q", qText + (hint ? "<small>"+hint+"</small>" : ""));
+    r.appendChild(q); r.appendChild(group);
+    return r;
+  }
+
+  function renderNow(){
+    var host = document.querySelector('[data-rows="now"]'); host.innerHTML="";
+    ITEMS.forEach(function(it){
+      var g = optGroup(
+        [{v:"yes",label:"Yes"},{v:"no",label:"Not really"}],
+        state.now[it.id],
+        function(v){ state.now[it.id]=v; if(v!=="yes") delete state.fate[it.id]; save(); renderAll(); }
+      );
+      host.appendChild(makeRow(it.q, it.hint, g));
+    });
+    counts();
+  }
+
+  function renderFate(){
+    var host = document.querySelector('[data-rows="fate"]'); host.innerHTML="";
+    var live = ITEMS.filter(function(it){ return state.now[it.id]==="yes"; });
+    if(!live.length){
+      host.appendChild(el("div","row",'<div class="q">Nothing marked yet. Go back a step and mark the lines that are real in your life.</div>'));
+      counts(); return;
+    }
+    live.forEach(function(it){
+      var g = optGroup(
+        [{v:"absorb",label:"Community covers"},{v:"keep",label:"Still mine"},{v:"unknown",label:"Do not know yet"}],
+        state.fate[it.id],
+        function(v){ state.fate[it.id]=v; save(); renderAll(); }
+      );
+      host.appendChild(makeRow(it.q, it.hint, g));
+    });
+    counts();
+  }
+
+  function renderHard(){
+    var host = document.querySelector('[data-rows="hard"]'); host.innerHTML="";
+    HARD.forEach(function(h){
+      var g = optGroup(
+        [{v:"yes",label:"Yes"},{v:"no",label:"No"},{v:"unknown",label:"Do not know yet"}],
+        state.hard[h.id],
+        function(v){ state.hard[h.id]=v; save(); renderAll(); }
+      );
+      host.appendChild(makeRow(h.q, h.hint, g));
+    });
+    counts();
+  }
+
+  function counts(){
+    var liveN = ITEMS.filter(function(i){return state.now[i.id];}).length;
+    var liveY = ITEMS.filter(function(i){return state.now[i.id]==="yes";}).length;
+    var fateD = ITEMS.filter(function(i){return state.now[i.id]==="yes" && state.fate[i.id];}).length;
+    var hardD = HARD.filter(function(h){return state.hard[h.id];}).length;
+    set('[data-count="now"]',  liveN + " of " + ITEMS.length + " answered");
+    set('[data-count="fate"]', fateD + " of " + liveY + " answered");
+    set('[data-count="hard"]', hardD + " of " + HARD.length + " answered");
+  }
+  function set(sel,txt){ var n=document.querySelector(sel); if(n) n.textContent=txt; }
+
+  function renderLedger(){
+    var absorb=[], keep=[], hard=[], open=[];
+
+    ITEMS.forEach(function(it){
+      if(state.now[it.id]!=="yes") return;
+      var f = state.fate[it.id];
+      if(f==="absorb") absorb.push(it.n);
+      else if(f==="keep") keep.push(it.n);
+      else if(f==="unknown") open.push("Who covers " + it.n.toLowerCase() + "? Ask someone who has lived there two years, not someone showing you around.");
+    });
+
+    HARD.forEach(function(h){
+      var v = state.hard[h.id];
+      if(v==="unknown"){ open.push(h.q + " Find out before you commit."); return; }
+      if(!v) return;
+      var trigger = h.invert ? "no" : "yes";
+      if(v===trigger){ var lbl = h.invert ? h.no : h.yes; if(lbl) hard.push(lbl); }
+    });
+
+    fill("c-absorb","n-absorb","t-absorb",absorb,"Nothing yet. Either you have not answered step two, or this arrangement absorbs less than you assumed.");
+    fill("c-keep","n-keep","t-keep",keep,"Nothing marked as staying yours. Worth a second look: almost everyone keeps a phone bill and a tax return.");
+    fill("c-hard","n-hard","t-hard",hard,"Nothing flagged. Either this arrangement is unusually gentle, or step three deserves another pass with someone who has left one of these places.");
+
+    var list = document.getElementById("agenda-list");
+    var clear = document.getElementById("agenda-clear");
+    list.innerHTML="";
+    if(open.length){
+      clear.hidden = true;
+      open.forEach(function(t){ list.appendChild(el("li",null,t)); });
+    } else { clear.hidden = false; }
+
+    var r = document.getElementById("readout");
+    var parts = [];
+    if(absorb.length || keep.length){
+      parts.push("<strong>" + absorb.length + "</strong> " + (absorb.length===1?"line moves":"lines move") +
+                 " out of money, and <strong>" + keep.length + "</strong> " + (keep.length===1?"stays":"stay") + " yours to pay.");
+    }
+    if(hard.length){
+      parts.push("Against that, <strong>" + hard.length + "</strong> " + (hard.length===1?"thing gets":"things get") +
+                 " harder. That is not an argument against going. It is the part you should be able to say out loud to anyone who asks.");
+    }
+    if(open.length){
+      parts.push("<strong>" + open.length + "</strong> " + (open.length===1?"question is":"questions are") +
+                 " still open below. Those are worth more than the two columns above.");
+    }
+    r.innerHTML = parts.join(" ") || "Answer the three steps and your ledger will draw itself here.";
+  }
+
+  function fill(ulId,noneId,tallyId,arr,emptyMsg){
+    var ul=document.getElementById(ulId), none=document.getElementById(noneId), t=document.getElementById(tallyId);
+    ul.innerHTML="";
+    arr.forEach(function(x){ ul.appendChild(el("li",null,x)); });
+    none.textContent = arr.length ? "" : emptyMsg;
+    t.textContent = arr.length + (arr.length===1 ? " line" : " lines");
+  }
+
+  function renderRail(){
+    var rail=document.getElementById("rail"); rail.innerHTML="";
+    STEPS.forEach(function(s,i){
+      var b=el("button","step"+(i===state.step?" on":"")+(i<state.step?" done":""),
+               String(i+1).replace(/^(\d)$/,"0$1") + " &nbsp;" + s);
+      b.type="button";
+      b.addEventListener("click", function(){ go(i); });
+      rail.appendChild(b);
+      if(i<STEPS.length-1) rail.appendChild(el("span","bar"));
+    });
+  }
+
+  function go(i){
+    state.step = Math.max(0, Math.min(STEPS.length-1, i));
+    document.querySelectorAll(".panel").forEach(function(p){
+      p.classList.toggle("on", Number(p.dataset.panel)===state.step);
+    });
+    renderRail();
+    if(state.step===3) renderLedger();
+    var t=document.getElementById("rail");
+    if(t){
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top: t.offsetTop - 4, behavior: reduce ? "auto" : "smooth"});
+    }
+  }
+
+  function renderAll(){ renderNow(); renderFate(); renderHard(); if(state.step===3) renderLedger(); }
+
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ go(Number(b.dataset.go)); });
+  });
+
+  document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  document.getElementById("againBtn").addEventListener("click", reset);
+  document.getElementById("resetBtn").addEventListener("click", reset);
+  function reset(){
+    state.now={}; state.fate={}; state.hard={};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    renderAll(); go(0);
+  }
+
+  var nb=document.getElementById("nightBtn");
+  function paintNight(on){
+    document.documentElement.classList.toggle("night", on);
+    nb.textContent = on ? "Day" : "Night";
+    try{ localStorage.setItem("rct.night", on?"1":"0"); }catch(e){}
+  }
+  var savedNight=null;
+  try{ savedNight = localStorage.getItem("rct.night"); }catch(e){}
+  paintNight(savedNight!=null ? savedNight==="1"
+    : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  nb.addEventListener("click", function(){ paintNight(!document.documentElement.classList.contains("night")); });
+
+  renderAll();
+  go(0);
+})();
+</script>
+</body>
+</html>

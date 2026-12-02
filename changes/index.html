@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changed in the data — Regen Community Tools</title>
+<meta name="description" content="A running record of corrections to the Living Atlas dataset: what changed, when, and why. 6,701 communities currently mapped.">
+<link rel="canonical" href="https://regencommunity.tools/changes/">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{--paper:#fff;--ink:#111;--ink-soft:#555;--ink-faint:#888;--line:#E4E1DA;--mono:"IBM Plex Mono",ui-monospace,monospace;--serif:"EB Garamond",Georgia,serif}
+@media(prefers-color-scheme:dark){:root{--paper:#111;--ink:#fff;--ink-soft:#bbb;--line:#2a2a2a}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6}
+.wrap{max-width:64ch;margin:0 auto;padding:64px 22px 96px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint)}
+h1{font-size:32px;margin:.3em 0 .4em;font-weight:600}
+.ch{border-top:1px solid var(--line);padding-top:1.3em;margin-top:1.8em}
+.ch h2{font-size:19px;margin:.25em 0 .4em;font-weight:600}
+.ch .d{font-family:var(--mono);font-size:11px;letter-spacing:.07em;color:var(--ink-faint);margin:0}
+.ch p:last-child{color:var(--ink-soft);margin:0}
+a{color:var(--ink)}
+</style></head><body><div class="wrap">
+<p class="kicker">Regen Community Tools</p>
+<h1>What changed in the data</h1>
+<p>Every dataset is wrong somewhere. This is the record of what we have found and fixed, so you can judge how carefully it is kept. <strong>6,701 communities</strong> are currently mapped, drawn from a 15,640-record index.</p>
+<p class="kicker" style="margin-top:2em">The record</p>
+<article class="ch"><p class="d">2026-08-26</p><h2>Descriptions stopped being truncated at source</h2><p>Community descriptions were being cut to 320 characters when the data was exported, so 23% of them arrived at your browser already incomplete and the rest of the text existed nowhere. Raised to 700. Truncated entries fell from 923 to 36.</p></article>
+<article class="ch"><p class="d">2026-08-19</p><h2>549 communities given a country</h2><p>These rows had no country at all, which made them unreachable by any region filter. Their coordinates were reverse-geocoded and every value records that it came from a coordinate rather than a source document. One disagreed with its own text — an urban kibbutzim collective geocoded to Canada — and was corrected by hand and flagged.</p></article>
+<article class="ch"><p class="d">2026-08-18</p><h2>Stacked pins can now be opened</h2><p>Communities geocoded to the same town centre were drawing on top of each other, so only one was ever visible and the others looked absent. 716 stacks covering 2,083 pins. Clicking one now fans it out. No coordinate was invented to achieve this.</p></article>
+<article class="ch"><p class="d">2026-08-18</p><h2>20 Auroville neighbourhoods folded into Auroville</h2><p>They were each listed as a separate community at the township&#x27;s single coordinate. Sadhana Forest and Solitude Farm were kept separate: they have their own domains and their own visitors.</p></article>
+<article class="ch"><p class="d">2026-08-18</p><h2>10 listings removed as not-communities</h2><p>A 2018 event listing, a garden project post, and four towns and refugee settlements that were never intentional communities. Each is recorded with its reason so a re-harvest cannot quietly re-admit it.</p></article>
+<article class="ch"><p class="d">2026-08-18</p><h2>4 duplicate entries merged</h2><p>Including one community that appeared twice under different names, one of them pinned 12km from where it actually is.</p></article>
+<p style="margin-top:3em"><a href="https://atlas.regencommunity.tools">The Living Atlas &rarr;</a> &middot; <a href="/">All six tools</a> &middot; found something wrong? <a href="mailto:gustaf@islands-of-coherence.com?subject=Atlas%20correction">Tell us</a>.</p>
+</div></body></html>
